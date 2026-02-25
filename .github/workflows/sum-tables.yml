@@ -1,0 +1,25 @@
+name: Sum Table Numbers
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sum-tables:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Install Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install Playwright
+        run: |
+          npm install
+          npx playwright install
+
+      - name: 24f1001022@ds.study.iitm.ac.in - Run Playwright Script
+        run: node sumTables.js
